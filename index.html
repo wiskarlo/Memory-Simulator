@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Memory Management Simulator</title>
+<meta name="claude:search" content="Memory management simulator comparing First Fit, Best Fit and Worst Fit on fixed partitions. Allocate and deallocate processes, see internal and external fragmentation in a dark blue memory map, and run test cases.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>Memory Management Simulator</h1>
+<p>Fixed partitioning with First Fit, Best Fit and Worst Fit, side by side.</p>
+<nav role="tablist" id="tabs">
+<button role="tab" data-tab="setup">Setup</button>
+<button role="tab" data-tab="sim">Simulator</button>
+<button role="tab" data-tab="compare">Comparison</button>
+<button role="tab" data-tab="tests">Test cases</button>
+</nav>
+
+<section id="setup" class="panel">
+<h2>Configure memory</h2>
+<div class="row">
+<label>Total memory (KB)<input id="total" type="number" value="1000"></label>
+<label>Number of partitions (1–20)<input id="count" type="number" value="4"></label>
+</div>
+<h3 style="margin-top:18px">Partition sizes (KB)</h3>
+<div id="sizes" class="grid"></div>
+<p id="sum"></p>
+<button class="primary" id="init">Initialize memory</button>
+</section>
+
+<section id="sim">
+<div id="empty" class="panel"><h2>Memory isn’t set up yet</h2><p>Enter your sizes in the Setup tab, then choose Initialize memory.</p></div>
+<div id="live">
+<form class="panel row" id="op" novalidate>
+<label>Operation<select id="mode"><option value="a">Allocate</option><option value="d">Deallocate</option></select></label>
+<label>Process number<input id="pid" type="number" value="1"></label>
+<label id="sizeBox">Process size (KB)<input id="size" type="number" placeholder="100"></label>
+<button class="primary" id="run">Allocate</button>
+<button type="button" id="reset">Reset</button>
+<button type="button" class="danger" id="stop">Stop simulation</button>
+</form>
+<div class="legend"><span><i style="--c:var(--free)"></i>Available</span><span><i style="--c:var(--used)"></i>Allocated</span><span><i style="--c:var(--frag)"></i>Internal fragmentation</span><span><i class="unused"></i>Unpartitioned</span></div>
+<p>Select any block to see its details.</p>
+<div id="maps" class="grid"></div>
+</div>
+</section>
+
+<section id="compare"></section>
+
+<section id="tests" class="panel">
+<h2>Test cases</h2>
+<p>These run on a separate copy of 400, 50, 250 and 300 KB, so your simulation isn’t changed.</p>
+<button class="primary" id="test">Run all tests</button>
+<div class="scroll" id="results"></div>
+</section>
+</main>
+<dialog id="pop"><h2 id="popTitle"></h2><div id="popBody"></div><form method="dialog" class="row" id="popBtns"></form></dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
