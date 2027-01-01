@@ -9,7 +9,7 @@ const INFO = {
   ],
   course: [
     "ITS150P - Operating Systems (CM12)",
-    "BS Information Technology, 3rd year",
+    "BS Information Technology, 3rd Year",
     "Mapúa University",
   ],
 };
